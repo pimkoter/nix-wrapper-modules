@@ -2,7 +2,7 @@ name: Sync fork with upstream
 
 on:
   schedule:
-    - cron: "0 * * * *" # Every hour
+    - cron: "0 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,8 +31,9 @@ jobs:
       - name: Fetch upstream
         run: git fetch upstream main
 
-      - name: Rebase onto upstream
-        run: git rebase upstream/main
+      - name: Merge upstream and keep local changes
+        run: |
+          git merge upstream/main --strategy-option ours --no-edit
 
       - name: Push changes
-        run: git push origin main --force-with-lease
+        run: git push origin main
